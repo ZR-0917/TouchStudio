@@ -1,0 +1,5 @@
+import {describe,it,expect} from 'vitest';
+import {newProject,parseProject} from './project';
+import {createRobot} from './robot-viewer/model';
+describe('project persistence',()=>{it('round trips all six angles',()=>{const p=newProject();p.robot.jointPositions=[.1,-.2,.3,-.4,.5,-.6];expect(parseProject(JSON.stringify(p))).toEqual(p);});it('rejects invalid versions, modes and joints',()=>{for(const patch of [{schemaVersion:2},{mode:'hardware'},{robot:{modelId:'demo-six-axis',jointPositions:[0]}},{robot:{modelId:'demo-six-axis',jointPositions:[9,0,0,0,0,0]}}])expect(()=>parseProject(JSON.stringify({...newProject(),...patch}))).toThrow();});});
+it('each joint changes end frame orientation and restores at zero',()=>{for(let i=0;i<6;i++){const r=createRobot();r.root.updateMatrixWorld(true);const start=r.end.matrixWorld.clone();r.joints[i].rotation.z=.5;r.root.updateMatrixWorld(true);expect(r.end.matrixWorld.equals(start)).toBe(false);r.joints[i].rotation.z=0;r.root.updateMatrixWorld(true);expect(r.end.matrixWorld.equals(start)).toBe(true);}});
