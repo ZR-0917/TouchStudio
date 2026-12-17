@@ -15,3 +15,7 @@
 实现 React/TypeScript/Vite/Three.js 工作空间、六关节层级模型、JSON v1 校验和文件保存读取、操作事件接口；实现 FastAPI 和抽象 RobotAdapter/MockRobotAdapter。前端本地设计状态与后端仿真状态显式同步，无硬件依赖。
 
 安装并锁定依赖。环境内置 Node 加载原生插件受签名限制，改用已有标准运行时完成检查。升级 Vitest 至 5.1.2 后 npm audit 为 0。TypeScript、生产构建、3 项前端测试、7 项后端测试通过；浏览器完成布局、关节修改、Mock 同步、文件往返检查。构建包体积提示和 httpx 弃用提示保留记录。未实现 Phase 2 或实体连接。
+
+## 2026-12-17 核对与说明更新
+
+确认 GitHub 仓库公开；更新前远程 48 个跟踪文件与本地逐一一致。补充 USER_GUIDE 操作说明、可编辑模块和人工验收清单，修正 README 和 ROADMAP 的过时状态。复测 TypeScript、Vite 构建、3 项前端测试、7 项后端测试均通过；构建包体积提示和 httpx 弃用提示仍存在。本次未重复浏览器验收，未新增后续阶段或实体功能。
